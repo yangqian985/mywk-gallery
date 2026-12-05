@@ -1,14 +1,14 @@
 {
   "colors": {
-    "background-app": "#0a0b0e",
-    "background-surface": "#111318",
-    "text-primary": "#c8d0dc",
-    "text-secondary": "#9ba3b2",
-    "accent-primary": "#b8ff4a",
-    "accent-hover": "#c9ff6b",
-    "border-subtle": "#1a2340",
-    "border-strong": "#1e2d5a",
-    "surface-overlay": "#000000"
+    "background-app": "#f6f5f1",
+    "background-surface": "#ffffff",
+    "text-primary": "#121417",
+    "text-secondary": "#555c68",
+    "accent-primary": "#1644d8",
+    "accent-hover": "#0f35b3",
+    "border-subtle": "#d9d7cf",
+    "border-strong": "#949aa6",
+    "surface-overlay": "#ffffff"
   },
   "cssVariables": {
     "--reading-width": "800px",
