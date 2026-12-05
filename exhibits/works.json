@@ -1,0 +1,18 @@
+[
+  {
+    "id": "freedom",
+    "number": "NO.01",
+    "title": "自由",
+    "titleEn": "FREEDOM",
+    "category": "动态海报",
+    "medium": "WebGL2 流体着色 · Canvas2D 风场 · WebAudio 声景",
+    "year": "2026",
+    "coverImage": "./exhibits/01-freedom/assets/poster_freedom.jpg",
+    "fullImage": "./exhibits/01-freedom/assets/poster_freedom.jpg",
+    "interactiveUrl": "./exhibits/01-freedom/index.html",
+    "conceptText": [
+      "以飞檐轩窗、飞燕纸鸢与解锁书卷构筑「自」，以开笼、蒲公英与扬帆踏浪化作「由」。远观字形端庄，近看景致灵动，寄寓打破桎梏、乘风而行的东方自由意境。",
+      "在完整保留原作 724×1024 排印字形锐度的前提下，接入 WebGL2 解析无散度风场着色与 Canvas2D 旋度粒子系统，支持划动生风、轻触鸟笼放羽、展开六处意象注脚及「晨岚 / 暮灯」双展厅光影切换。"
+    ]
+  }
+]

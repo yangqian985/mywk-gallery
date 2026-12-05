@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EFEA">
+  <title>自由 · FREEDOM｜东方场景构字动态艺术海报</title>
+  <meta name="description" content="以飞檐轩窗、飞燕纸鸢、解锁书卷、开笼蒲公英与扬帆踏浪构筑「自由」二字。划动生风、轻触放羽，体验 WebGL2 流体着色与交互风场动态艺术海报。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-atmosphere="morning" data-motion="playing">
+  <!-- 展厅艺术背景：暖纸晕染 + 28px 策展点阵 + 多速旋转同心风仪环（受暂停动态与减弱动态统一控制） -->
+  <div class="gallery-bg" aria-hidden="true">
+    <div class="gallery-grid"></div>
+    <div class="kinetic-rings">
+      <div class="k-ring k-ring-1"></div>
+      <div class="k-ring k-ring-2"></div>
+      <div class="k-ring k-ring-3"></div>
+    </div>
+  </div>
+
+  <!-- 桌面端美术馆上下细线边栏（Motion Frames 策展画框语义） -->
+  <header class="gallery-chrome chrome-top" aria-hidden="true">
+    <span class="chrome-left">EASTERN CREATIVE TYPOGRAPHY — NO.01</span>
+    <span class="chrome-right">
+      <span class="chrome-rule"></span>
+      <span id="gpuTelemetry">GPU · WEBGL2</span>
+      <span class="chrome-dot"></span>
+      <span id="windTelemetry">WIND · 0.42</span>
+    </span>
+  </header>
+
+  <main class="exhibition-shell">
+    <!-- 左侧策展展签（桌面宽屏显现，手机端自动隐藏让海报满屏主角） -->
+    <aside class="curatorial-plaque" aria-label="作品展签">
+      <p class="plaque-series">EASTERN CREATIVE TYPOGRAPHY · NO.01</p>
+      <h1 class="plaque-title">
+        <span class="plaque-en">FREEDOM</span>
+        <span class="plaque-cn">自 由</span>
+      </h1>
+      <p class="plaque-subtitle">心之所向，素履以往 · 动态艺术海报</p>
+
+      <div class="plaque-divider" aria-hidden="true"></div>
+
+      <p class="plaque-desc">
+        以飞檐轩窗、飞燕纸鸢与解锁书卷构筑<strong>「自」</strong>，以开笼、蒲公英与扬帆踏浪化作<strong>「由」</strong>。全画采用 WebGL2 局部无散度风场着色（保持原作排印字形 100% 锐利），叠合实时流场粒子与东方声景。
+      </p>
+
+      <div class="plaque-interactions">
+        <p class="plaque-guide-head">互动方式</p>
+        <ul class="plaque-guide-list">
+          <li><strong>划动生风：</strong>鼠标或指尖掠过画纸，风痕卷动蒲公英、落梅与清风气韵</li>
+          <li><strong>轻触放羽：</strong>点击「由」字左侧鸟笼，放飞素白飞燕</li>
+          <li><strong>晨岚 / 暮灯：</strong>切换昼夜展厅光影，观察檐下暖灯与水面碎金变化</li>
+          <li><strong>意象解构：</strong>开启「意象注脚」，逐项细品笔画与景物的共生关系</li>
+        </ul>
+      </div>
+
+      <div class="plaque-live-card" id="liveNoteCard" aria-live="polite">
+        <span class="live-tag" id="liveNoteTag">景物构字 · 赏鉴</span>
+        <h2 class="live-heading" id="liveNoteHeading">推窗见飞燕 · 扬帆逐清风</h2>
+        <p class="live-body" id="liveNoteBody">在海报任意位置轻划即可化作清风，或直接点击画面里的飞燕、纸鸢、暖灯、鸟笼、蒲公英与金帆触发互动。</p>
+      </div>
+    </aside>
+
+    <!-- 核心海报展框（724:1024 A 系黄金比例，WebGL2 局部流体光影 + Canvas2D 流场粒子双层叠合） -->
+    <section class="poster-stage-area" aria-label="自由动态艺术海报主画布">
+      <div class="poster-frame-tilt" id="posterFrameTilt">
+        <div class="poster-frame" id="posterFrame">
+          <!-- WebGL2 局部流体着色画布（波浪折射、金帆呼吸、松石清风带、纸鸢尾、蒲公英、黑体暖灯） -->
+          <canvas id="posterGlCanvas" class="poster-canvas" aria-hidden="true"></canvas>
+          <!-- Canvas2D 互动风场层（流场风丝、墨韵风痕、蒲公英绒毛、落梅花瓣、放飞白鸟、灯晕） -->
+          <canvas id="posterFxCanvas" class="poster-canvas poster-fx-canvas" role="img" aria-label="「自由」场景构字动态艺术海报：可在画面上划动生风或点击景物互动"></canvas>
+
+          <!-- 可开关的 6 处「景物构字」策展注脚锚点（默认隐藏，保持画面 100% 纯净） -->
+          <div class="hotspot-layer" id="hotspotLayer" hidden>
+            <button type="button" class="motif-pin" style="--px: 55%; --py: 16.5%;" data-motif="swallow" aria-label="查看飞燕纸鸢构字注脚">
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-dot" aria-hidden="true"></span>
+              <span class="pin-tag">飞燕纸鸢 · 自之撇</span>
+            </button>
+            <button type="button" class="motif-pin" style="--px: 68.6%; --py: 27.8%;" data-motif="lantern" aria-label="查看清风轩窗与暖灯构字注脚">
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-dot" aria-hidden="true"></span>
+              <span class="pin-tag">轩窗清风 · 自之中</span>
+            </button>
+            <button type="button" class="motif-pin" style="--px: 58.5%; --py: 45.6%;" data-motif="lock" aria-label="查看解锁书卷构字注脚">
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-dot" aria-hidden="true"></span>
+              <span class="pin-tag">解锁书卷 · 自之底</span>
+            </button>
+            <button type="button" class="motif-pin" style="--px: 33.5%; --py: 68.2%;" data-motif="cage" aria-label="查看开笼放羽构字注脚">
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-dot" aria-hidden="true"></span>
+              <span class="pin-tag">开笼放羽 · 破桎梏</span>
+            </button>
+            <button type="button" class="motif-pin" style="--px: 53.2%; --py: 54.5%;" data-motif="dandelion" aria-label="查看蒲公英构字注脚">
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-dot" aria-hidden="true"></span>
+              <span class="pin-tag">蒲公英 · 由之竖</span>
+            </button>
+            <button type="button" class="motif-pin" style="--px: 69.5%; --py: 72.5%;" data-motif="sail" aria-label="查看扬帆踏浪构字注脚">
+              <span class="pin-pulse" aria-hidden="true"></span>
+              <span class="pin-dot" aria-hidden="true"></span>
+              <span class="pin-tag">扬帆踏浪 · 由之行</span>
+            </button>
+          </div>
+
+          <!-- 手机端浮现的精简策展气泡（点击意象时弹出，自动随焦点/关闭收起） -->
+          <div class="mobile-note-toast" id="mobileNoteToast" role="status" aria-live="polite" hidden>
+            <div class="mobile-note-head">
+              <strong id="mobileNoteTitle"></strong>
+              <button type="button" class="mobile-note-close" id="mobileNoteClose" aria-label="关闭注脚说明">×</button>
+            </div>
+            <p id="mobileNoteBody"></p>
+          </div>
+
+          <!-- 初次进入轻提示（首次划动或点击后淡出） -->
+          <p class="canvas-gesture-hint" id="gestureHint" aria-hidden="true">
+            划过画纸起清风 · 轻触鸟笼与蒲公英
+          </p>
+        </div>
+      </div>
+
+      <!-- 底部极简美术馆控制条 -->
+      <nav class="exhibition-dock" aria-label="海报动态与交互控制">
+        <button type="button" class="dock-btn dock-btn-accent" id="btnBurstFreedom">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+          <span>乘风放飞</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="btnWindMode" aria-pressed="false">
+          <span id="windModeLabel">清风 · 柔和</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="btnAtmosphere" aria-pressed="false">
+          <span id="atmosphereLabel">光影 · 晨岚</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="btnTogglePins" aria-pressed="false">
+          <span>意象注脚</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="btnToggleAudio" aria-pressed="false" aria-label="开启或关闭风铃声景">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span id="audioLabel">声景</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="btnToggleMotion">
+          <span id="motionLabel">暂停动态</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="btnSaveFrame">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>保存截帧</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="gallery-chrome chrome-bot" aria-hidden="true">
+    <span>UNBOUND SPIRIT · EASTERN GRAPHIC ART</span>
+    <span>724 × 1024 · KINETIC EDITION · 2026</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

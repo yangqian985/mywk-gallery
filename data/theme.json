@@ -1,0 +1,152 @@
+{
+  "colors": {
+    "background-app": "#0a0b0e",
+    "background-surface": "#111318",
+    "text-primary": "#c8d0dc",
+    "text-secondary": "#9ba3b2",
+    "accent-primary": "#b8ff4a",
+    "accent-hover": "#c9ff6b",
+    "border-subtle": "#1a2340",
+    "border-strong": "#1e2d5a",
+    "surface-overlay": "#000000"
+  },
+  "cssVariables": {
+    "--reading-width": "800px",
+    "--nav-height": "80px",
+    "--gallery-grid-gap": "2rem"
+  },
+  "typography": {
+    "roles": {
+      "display": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "5rem",
+        "font-weight": "800",
+        "line-height": "1.1",
+        "letter-spacing": "-0.02em"
+      },
+      "h1": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "3rem",
+        "font-weight": "700",
+        "line-height": "1.2",
+        "letter-spacing": "-0.01em"
+      },
+      "h2": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "2rem",
+        "font-weight": "700",
+        "line-height": "1.3",
+        "letter-spacing": "0"
+      },
+      "h3": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "1.5rem",
+        "font-weight": "600",
+        "line-height": "1.4",
+        "letter-spacing": "0"
+      },
+      "body-lg": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "1.125rem",
+        "font-weight": "400",
+        "line-height": "1.6",
+        "letter-spacing": "0"
+      },
+      "body": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "1rem",
+        "font-weight": "400",
+        "line-height": "1.6",
+        "letter-spacing": "0"
+      },
+      "caption": {
+        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-size": "0.875rem",
+        "font-weight": "400",
+        "line-height": "1.5",
+        "letter-spacing": "0"
+      },
+      "mono": {
+        "font-family": "\"Syne Mono\", monospace",
+        "font-size": "0.875rem",
+        "font-weight": "400",
+        "line-height": "1.5",
+        "letter-spacing": "0.05em"
+      }
+    }
+  },
+  "spacing": {
+    "spacing-micro": "0.25rem",
+    "spacing-tight": "0.5rem",
+    "spacing-snug": "1rem",
+    "spacing-base": "1.5rem",
+    "spacing-comfortable": "2.5rem",
+    "spacing-loose": "4rem",
+    "spacing-section": "6rem",
+    "spacing-section-y": "8rem",
+    "spacing-macro": "10rem"
+  },
+  "accessibility": {
+    "contrast_pairs": [
+      {
+        "usage": "primary text on app background",
+        "foreground": "var(--text-primary)",
+        "background": "var(--background-app)",
+        "content_kind": "text",
+        "font_size_px": 16,
+        "font_weight": 400
+      },
+      {
+        "usage": "secondary text on app background",
+        "foreground": "var(--text-secondary)",
+        "background": "var(--background-app)",
+        "content_kind": "text",
+        "font_size_px": 14,
+        "font_weight": 400
+      },
+      {
+        "usage": "accent text on app background",
+        "foreground": "var(--accent-primary)",
+        "background": "var(--background-app)",
+        "content_kind": "text",
+        "font_size_px": 16,
+        "font_weight": 700
+      },
+      {
+        "usage": "surface overlay text",
+        "foreground": "var(--text-primary)",
+        "background": "var(--background-surface)",
+        "content_kind": "text",
+        "font_size_px": 16,
+        "font_weight": 400
+      }
+    ]
+  },
+  "typography-language": [
+    {
+      "role": "display",
+      "family": "Syne",
+      "coverage": "Latin",
+      "weights": [400, 600, 700, 800],
+      "source_type": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap",
+      "fallback": "\"PingFang SC\", sans-serif"
+    },
+    {
+      "role": "mono",
+      "family": "Syne Mono",
+      "coverage": "Latin",
+      "weights": [400],
+      "source_type": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=Syne+Mono:wght@400&display=swap",
+      "fallback": "monospace"
+    }
+  ],
+  "visual-signature": {
+    "must-preserve": [
+      "全屏深色沉浸入口，极光灰黑背景",
+      "荧光酸绿交互强调与高亮局部字符",
+      "视差微倾斜跟随鼠标、磁吸吸附式页面切换"
+    ]
+  }
+}

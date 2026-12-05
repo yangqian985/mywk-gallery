@@ -1,0 +1,741 @@
+/* ==========================================================================
+   自由 · FREEDOM — 东方场景构字动态艺术海报样式
+   融合 Motion Frames 美术馆动态画框 + Genjutsu 物理动效 + 晨岚/暮灯双展厅光影
+   ========================================================================== */
+:root {
+  --bg-gallery: #f3ede8;
+  --paper: #fffbf2;
+  --surface-glass: rgba(255, 251, 242, 0.84);
+  --ink: #34234e;
+  --ink-soft: #5c4b6e;
+  --ink-faint: #847494;
+  --teal: #2b9a8c;
+  --rose: #c84b59;
+  --gold: #d99538;
+  --border: rgba(52, 35, 78, 0.14);
+  --ring-stroke: rgba(52, 35, 78, 0.11);
+  --grid-dot: rgba(52, 35, 78, 0.085);
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --font-kai: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+}
+
+/* 暮灯展厅氛围（平滑过渡背景与展签，凸显原作檐灯与水面碎金） */
+body[data-atmosphere="dusk"] {
+  --bg-gallery: #1b1727;
+  --paper: #272038;
+  --surface-glass: rgba(39, 32, 56, 0.82);
+  --ink: #f6eedf;
+  --ink-soft: #cdc2d8;
+  --ink-faint: #988ba8;
+  --teal: #4ecbb9;
+  --rose: #eb7d8d;
+  --gold: #f0b857;
+  --border: rgba(246, 238, 223, 0.15);
+  --ring-stroke: rgba(240, 184, 87, 0.14);
+  --grid-dot: rgba(246, 238, 223, 0.075);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-gallery);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 480ms ease-out, color 380ms ease-out;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   展厅艺术背景：淡薰衣草/暖纸晕染 + 28px 策展点阵 + 多速同心风仪环
+   ========================================================================== */
+.gallery-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(235, 206, 224, 0.54), transparent 46%),
+    radial-gradient(circle at 84% 82%, rgba(206, 232, 228, 0.44), transparent 48%),
+    radial-gradient(circle at 54% 48%, rgba(255, 251, 242, 0.72), transparent 64%),
+    linear-gradient(155deg, #f5efe9 0%, #efe7ed 52%, #f4efe6 100%);
+  transition: background 520ms ease-out;
+}
+
+body[data-atmosphere="dusk"] .gallery-bg {
+  background:
+    radial-gradient(circle at 72% 28%, rgba(240, 174, 78, 0.16), transparent 42%),
+    radial-gradient(circle at 22% 76%, rgba(56, 168, 152, 0.16), transparent 48%),
+    radial-gradient(circle at 52% 48%, rgba(52, 38, 82, 0.56), transparent 68%),
+    linear-gradient(155deg, #161221 0%, #201a31 54%, #181424 100%);
+}
+
+.gallery-grid {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.35px) 0 0 / 28px 28px;
+  opacity: 0.78;
+}
+
+/* Motion Frames 同心风仪轨道（三层不同角速度，营造层次深度） */
+.kinetic-rings {
+  position: absolute;
+  left: 58%;
+  top: 50%;
+  width: min(86vh, 86vw);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+@media (max-width: 959px) {
+  .kinetic-rings {
+    left: 50%;
+    width: min(92vh, 118vw);
+    opacity: 0.55;
+  }
+}
+
+.k-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ring-stroke);
+}
+
+.k-ring-2 {
+  inset: 7%;
+  border-style: dashed;
+  border-color: var(--ring-stroke);
+}
+
+.k-ring-3 {
+  inset: 16%;
+  border-color: rgba(43, 154, 140, 0.14);
+}
+
+.k-ring-1::after,
+.k-ring-3::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.65;
+  transform: translateX(-50%);
+}
+
+.k-ring-3::after {
+  top: auto;
+  bottom: -3px;
+  background: var(--teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-ring-1 {
+    animation: gallerySpin 110s linear infinite;
+  }
+  .k-ring-2 {
+    animation: gallerySpin 165s linear infinite reverse;
+  }
+  .k-ring-3 {
+    animation: gallerySpin 74s linear infinite;
+  }
+
+  @keyframes gallerySpin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* 点击“暂停动态”时同步停驻所有背景动效（满足 WCAG 2.2.2） */
+body[data-motion="paused"] .k-ring,
+body[data-motion="paused"] .pin-pulse {
+  animation-play-state: paused !important;
+}
+
+/* 桌面端美术馆上下细线边栏 */
+.gallery-chrome {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .gallery-chrome {
+    position: fixed;
+    left: 28px;
+    right: 28px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 10px/1.3 var(--font-mono);
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .chrome-top {
+    top: 16px;
+  }
+
+  .chrome-bot {
+    bottom: 12px;
+  }
+
+  .chrome-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chrome-rule {
+    width: 44px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .chrome-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 1179px) {
+  .chrome-bot {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   主展陈容器与左侧策展展签
+   ========================================================================== */
+.exhibition-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4.4vw, 68px);
+  padding: max(36px, env(safe-area-inset-top, 18px)) 20px max(40px, env(safe-area-inset-bottom, 18px));
+}
+
+.curatorial-plaque {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .curatorial-plaque {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 334px;
+    flex-shrink: 0;
+    padding-left: 22px;
+    border-left: 1.5px solid var(--border);
+  }
+}
+
+.plaque-series {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--rose);
+}
+
+.plaque-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  line-height: 1.06;
+}
+
+.plaque-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 35px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.plaque-cn {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+}
+
+.plaque-subtitle {
+  margin: 0;
+  font-family: var(--font-kai);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.plaque-divider {
+  width: 52px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--teal), var(--gold), transparent);
+}
+
+.plaque-desc {
+  margin: 0;
+  font-size: 13.3px;
+  line-height: 1.76;
+  color: var(--ink-soft);
+}
+
+.plaque-desc strong {
+  color: var(--ink);
+}
+
+.plaque-interactions {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgba(24, 16, 40, 0.06);
+}
+
+.plaque-guide-head {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.plaque-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.4px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.plaque-guide-list strong {
+  color: var(--ink);
+}
+
+.plaque-live-card {
+  padding: 14px 15px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid rgba(43, 154, 140, 0.3);
+  box-shadow: 0 10px 26px rgba(24, 16, 40, 0.08);
+  transition: background-color 360ms ease-out, border-color 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plaque-live-card.is-pulsed {
+    animation: cardNudge 360ms ease-out;
+    animation-timing-function: linear(0, 0.42 18%, 1.04 46%, 0.99 74%, 1);
+  }
+
+  @keyframes cardNudge {
+    0% { transform: translateY(4px) scale(0.985); }
+    100% { transform: translateY(0) scale(1); }
+  }
+}
+
+.live-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+
+.live-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.live-body {
+  margin: 0;
+  font-size: 12.7px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   核心海报舞台与展框
+   ========================================================================== */
+.poster-stage-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  max-width: 100%;
+}
+
+.poster-frame-tilt {
+  perspective: 1400px;
+}
+
+.poster-frame {
+  position: relative;
+  width: min(92vw, calc((100dvh - 134px) * 724 / 1024), 548px);
+  aspect-ratio: 724 / 1024;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fffbf2;
+  /* 美术馆级画纸微框 + 层次柔影 */
+  box-shadow:
+    0 0 0 1px rgba(52, 35, 78, 0.13),
+    0 1px 0 1px rgba(255, 255, 255, 0.85) inset,
+    0 22px 52px rgba(42, 27, 68, 0.16),
+    0 4px 12px rgba(42, 27, 68, 0.09);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 420ms ease-out;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body[data-atmosphere="dusk"] .poster-frame {
+  box-shadow:
+    0 0 0 1px rgba(246, 238, 223, 0.18),
+    0 28px 66px rgba(6, 4, 14, 0.56),
+    0 0 42px rgba(240, 178, 76, 0.12);
+}
+
+.poster-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.poster-fx-canvas {
+  z-index: 2;
+  touch-action: none;
+}
+
+/* ==========================================================================
+   6 处意象注脚锚点（现代 sibling-index() 错峰弹性出场 + 降级方案）
+   ========================================================================== */
+.hotspot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hotspot-layer[hidden] {
+  display: none;
+}
+
+.motif-pin {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 251, 242, 0.93);
+  border: 1px solid rgba(52, 35, 78, 0.24);
+  box-shadow: 0 4px 14px rgba(52, 35, 78, 0.18);
+  color: #34234e;
+  transition: box-shadow 150ms ease-out, scale 150ms ease-out, border-color 150ms ease-out, background-color 160ms ease-out;
+}
+
+/* 弹性缩放与淡入分离：linear() 仅用于 scale，避免 opacity 超调闪烁 */
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot-layer:not([hidden]) > .motif-pin {
+    --stagger-step: 55ms;
+    animation:
+      pinScale 420ms ease-out both,
+      pinFade 220ms ease-out both;
+    animation-timing-function:
+      linear(0, 0.42 14%, 1.11 36%, 0.96 58%, 1.02 78%, 1),
+      ease-out;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hotspot-layer:not([hidden]) > .motif-pin {
+      animation-delay:
+        calc((sibling-index() - 1) * var(--stagger-step)),
+        calc((sibling-index() - 1) * var(--stagger-step));
+    }
+  }
+
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hotspot-layer:not([hidden]) > .motif-pin:nth-child(1) { animation-delay: 0ms, 0ms; }
+    .hotspot-layer:not([hidden]) > .motif-pin:nth-child(2) { animation-delay: 55ms, 55ms; }
+    .hotspot-layer:not([hidden]) > .motif-pin:nth-child(3) { animation-delay: 110ms, 110ms; }
+    .hotspot-layer:not([hidden]) > .motif-pin:nth-child(4) { animation-delay: 165ms, 165ms; }
+    .hotspot-layer:not([hidden]) > .motif-pin:nth-child(5) { animation-delay: 220ms, 220ms; }
+    .hotspot-layer:not([hidden]) > .motif-pin:nth-child(6) { animation-delay: 275ms, 275ms; }
+  }
+
+  @keyframes pinScale {
+    from { scale: 0.72; }
+    to { scale: 1; }
+  }
+
+  @keyframes pinFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+.motif-pin:hover {
+  border-color: #2b9a8c;
+  box-shadow: 0 7px 20px rgba(43, 154, 140, 0.28);
+}
+
+.motif-pin:active {
+  scale: 0.94;
+}
+
+.motif-pin.is-selected {
+  background: #34234e;
+  color: #fffbf2;
+  border-color: #34234e;
+}
+
+.pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2b9a8c;
+  flex-shrink: 0;
+}
+
+.motif-pin.is-selected .pin-dot {
+  background: #f0b857;
+}
+
+.pin-pulse {
+  position: absolute;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(43, 154, 140, 0.45);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pin-pulse {
+    animation: pinRipple 2.4s ease-out infinite;
+  }
+
+  @keyframes pinRipple {
+    0% { transform: scale(1); opacity: 0.65; }
+    100% { transform: scale(2.8); opacity: 0; }
+  }
+}
+
+.pin-tag {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* 初次手势轻提示 */
+.canvas-gesture-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(52, 35, 78, 0.78);
+  color: #fffbf2;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 640ms ease-out;
+}
+
+.canvas-gesture-hint.is-faded {
+  opacity: 0;
+}
+
+/* 手机端浮现策展小签 */
+.mobile-note-toast {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 251, 242, 0.96);
+  border: 1px solid rgba(52, 35, 78, 0.18);
+  box-shadow: 0 10px 26px rgba(52, 35, 78, 0.2);
+  color: #34234e;
+  pointer-events: auto;
+}
+
+.mobile-note-toast[hidden] {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .mobile-note-toast {
+    display: none !important;
+  }
+}
+
+.mobile-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.mobile-note-head strong {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: #34234e;
+}
+
+.mobile-note-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: #5c4b6e;
+  background: rgba(52, 35, 78, 0.08);
+}
+
+.mobile-note-toast p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.58;
+  color: #5c4b6e;
+}
+
+/* ==========================================================================
+   底部美术馆控制条（清晰区分 hover / active / aria-pressed / focus-visible）
+   ========================================================================== */
+.exhibition-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: min(95vw, 660px);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(24, 16, 40, 0.07);
+  font-size: 12.2px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  transition: box-shadow 140ms ease-out, scale 140ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+}
+
+.dock-btn:hover {
+  border-color: var(--teal);
+  box-shadow: 0 5px 15px rgba(24, 16, 40, 0.14);
+}
+
+.dock-btn:active {
+  scale: 0.95;
+}
+
+.dock-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-gallery);
+}
+
+.dock-btn-accent {
+  background: linear-gradient(135deg, #2b9a8c 0%, #217a6f 100%);
+  border-color: #217a6f;
+  color: #fffbf2;
+}
+
+.dock-btn-accent:hover {
+  border-color: #185e56;
+  box-shadow: 0 6px 18px rgba(43, 154, 140, 0.32);
+}
+
+@media (max-width: 520px) {
+  .exhibition-shell {
+    padding: 12px 10px 16px;
+  }
+  .poster-frame {
+    width: min(94vw, calc((100dvh - 128px) * 724 / 1024));
+  }
+  .dock-btn {
+    padding: 6px 10px;
+    font-size: 11.4px;
+  }
+  .pin-tag {
+    font-size: 10.5px;
+  }
+}
