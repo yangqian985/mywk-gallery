@@ -14,5 +14,24 @@
       "以飞檐轩窗、飞燕纸鸢与解锁书卷构筑「自」，以开笼、蒲公英与扬帆踏浪化作「由」。远观字形端庄，近看景致灵动，寄寓打破桎梏、乘风而行的东方自由意境。",
       "在完整保留原作 724×1024 排印字形锐度的前提下，接入 WebGL2 解析无散度风场着色与 Canvas2D 旋度粒子系统，支持划动生风、轻触鸟笼放羽、展开六处意象注脚及「晨岚 / 暮灯」双展厅光影切换。"
     ]
+  },
+  {
+    "id": "shanhe-scroll",
+    "number": "NO.02",
+    "title": "山河纸雕卷",
+    "titleEn": "SHANHE SCROLL",
+    "category": "交互实验",
+    "medium": "Three.js 3D 烫金立体贺卡 · 60fps 景深穿梭 · 五声殿堂雅韵",
+    "year": "2026",
+    "coverImage": "./exhibits/02-shanhe/cover_shanhe.jpg",
+    "fullImage": "./exhibits/02-shanhe/cover_shanhe.jpg",
+    "interactiveUrl": "https://ai.search.miui.com/games/app-d49af01a8c044feda70631ba828383ad/656338f17e394434553aa2b67c18b6c1386ac213eee94b727d4ed14374f4a377/index.html",
+    "externalUrl": "https://ai.search.miui.com/games/app-d49af01a8c044feda70631ba828383ad/656338f17e394434553aa2b67c18b6c1386ac213eee94b727d4ed14374f4a377/index.html",
+    "externalLabel": "小米浏览器官方直达（国内免翻墙）",
+    "platformBadge": "小米官方已上线",
+    "conceptText": [
+      "以东方传统多层立体纸雕灯箱为媒介原型，构建「枫桥初渡、青砖廊楼、险峡飞虹、雪岭古径、重檐霞光」五重山河画境。轻触画面任意处即可一镜到底穿梭纸雕景深，展开宣纸手札品读建筑风物并集齐五枚朱砂篆印。",
+      "现已正式过审上线小米浏览器互动应用官方频道（国内直连免翻墙）。终章搭载 Three.js 实时渲染的 3D 暗金烫金立体贺卡（Pop-up Card）与陀螺仪视差交互，配合 WebAudio 合成的 D 宫五声殿堂雅韵声景，实现移动端与桌面展台双端 60fps 沉浸体验。"
+    ]
   }
 ]
