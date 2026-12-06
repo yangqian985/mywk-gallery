@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>九秩山河 · 纸雕长征卷｜三维纸雕灯影宣传片在线展映</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --vermilion: #b8332a;
+      --vermilion-soft: rgba(184, 51, 42, 0.09);
+      --amber-gold: #c98736;
+      --paper-bg: #f3eee6;
+      --surface: #fbf9f5;
+      --stage-dark: #171211;
+      --ink: #1b1614;
+      --muted: #655952;
+      --border: #dfd6c8;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    :where(a, button, summary, video):focus-visible {
+      outline: 2px solid var(--vermilion);
+      outline-offset: 2px;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out, box-shadow 140ms ease-out;
+    }
+    button:active { transform: scale(0.97); }
+
+    .screening-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      background: radial-gradient(circle at 50% 35%, #faf6ef 0%, #ebe3d6 100%);
+    }
+
+    /* Top Curatorial Bar */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(251, 249, 245, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .act-badge {
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: var(--vermilion);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .film-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .timecode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tool-btn, .dl-link, .script-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      list-style: none;
+      cursor: pointer;
+    }
+    .script-summary::-webkit-details-marker { display: none; }
+    .tool-btn:hover, .dl-link:hover, .script-summary:hover {
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+      box-shadow: 0 2px 6px rgba(184, 51, 42, 0.10);
+    }
+    .tool-btn[aria-pressed="true"], details[open] > .script-summary {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fff;
+    }
+    .dl-link {
+      background: var(--vermilion-soft);
+      border-color: rgba(184, 51, 42, 0.34);
+      color: var(--vermilion);
+    }
+
+    /* Expandable Accessible Transcript Panel */
+    .script-details {
+      position: relative;
+    }
+    .script-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: min(380px, 88vw);
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(27, 22, 20, 0.18);
+      z-index: 40;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .script-popover ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .script-popover strong {
+      color: var(--vermilion);
+    }
+
+    /* Main 16:9 Cinema Stage */
+    .stage-wrap {
+      flex: 1;
+      min-height: 0;
+      container-type: size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+    }
+    @media (max-width: 640px) {
+      .stage-wrap { padding: 8px 10px; }
+    }
+    .video-frame {
+      position: relative;
+      width: min(100cqw, calc(100cqh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--stage-dark);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(27, 22, 20, 0.22);
+      box-shadow: 0 18px 44px rgba(23, 18, 17, 0.22), 0 2px 8px rgba(23, 18, 17, 0.10);
+    }
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0d0a0a;
+    }
+
+    /* Bottom 7-Chapter Storyboard Filmstrip */
+    .filmstrip-wrap {
+      flex-shrink: 0;
+      background: rgba(251, 249, 245, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 7px 12px 8px;
+    }
+    .filmstrip {
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      gap: 8px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+    }
+    .scene-btn {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 4px;
+      border-radius: 2px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      opacity: 0.72;
+    }
+    .scene-btn:hover {
+      opacity: 0.96;
+      border-color: var(--border);
+    }
+    /* Non-color active indicator: border + elevation + underline (WCAG 1.4.1) */
+    .scene-btn[aria-current="true"] {
+      opacity: 1;
+      border-color: var(--vermilion);
+      background: var(--vermilion-soft);
+      box-shadow: 0 2px 8px rgba(184, 51, 42, 0.16);
+      transform: translateY(-1px);
+    }
+    .scene-thumb {
+      width: 82px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 1px;
+      border: 1px solid rgba(27, 22, 20, 0.16);
+      background: #171211;
+      display: block;
+    }
+    .scene-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .scene-btn[aria-current="true"] .scene-label {
+      color: var(--vermilion);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="screening-shell">
+    <header class="top-bar">
+      <div class="brand-meta">
+        <span class="act-badge" id="actBadge">引子</span>
+        <h1 class="film-heading" id="actTitle">九秩山河 · 以纸为山河，以光为星火</h1>
+        <span class="timecode" id="timecode">00:00 / 00:44</span>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="tool-btn" id="replayBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>从头播放</span>
+        </button>
+
+        <button type="button" class="tool-btn" id="ccBtn" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 10H8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2M17 10h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2"/></svg>
+          <span>声景字幕</span>
+        </button>
+
+        <details class="script-details" id="filmTranscript">
+          <summary class="script-summary">分镜与配乐说明</summary>
+          <div class="script-popover">
+            <ol>
+              <li><strong>00:00 引子 · 星火启匣</strong>：暗室微光点亮多层叠山，古琴泛音渐起，展开宣纸题签「九秩山河 · 纸雕长征卷」。</li>
+              <li><strong>00:06 壹 · 瑞金启程</strong>：于都河浮桥夜渡灯影摇曳，洞箫与古琴相和，钤朱砂印「启」。</li>
+              <li><strong>00:12 贰 · 遵义转折</strong>：纸幕屏息留白后，二楼拱窗暖金燃亮，二胡温润铺陈，钤印「明」。</li>
+              <li><strong>00:17 叁 · 铁索飞渡</strong>：大渡河十三根镂空纸雕铁索与双层卷浪翻涌，琵琶轮指推进，钤印「勇」。</li>
+              <li><strong>00:23 肆 · 雪岭丹心</strong>：镜头仰攀折面夹金山冷蓝雪脊，竹笛清越独奏，星火登顶，钤印「坚」。</li>
+              <li><strong>00:29 伍 · 三军会师</strong>：会宁城楼破晓金光盛放，「启·明·勇·坚·汇」五枚篆印依拍齐落。</li>
+              <li><strong>00:35 终章 · 书案展陈</strong>：一镜拉出胡桃木立体灯箱，陈列 3D 烫金纪念明信片与线上互动长卷展签。</li>
+            </ol>
+          </div>
+        </details>
+
+        <a class="dl-link" href="./jiuzhi-shanhe-v3.mp4" download="九秩山河_纸雕长征卷_三维灯影概念宣传片_阳前.mp4">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>下载 1080P 成片</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="video-frame">
+        <video
+          id="filmPlayer"
+          controls
+          playsinline
+          preload="metadata"
+          width="1920"
+          height="1080"
+          poster="./poster.webp"
+          aria-details="filmTranscript"
+        >
+          <source src="./jiuzhi-shanhe-v3.mp4" type="video/mp4">
+          <track id="zhTrack" src="./captions-zh.vtt" kind="captions" srclang="zh-CN" label="中文声景与题签字幕">
+        </video>
+      </div>
+    </main>
+
+    <p class="visually-hidden" id="liveStatus" role="status" aria-live="polite"></p>
+
+    <nav class="filmstrip-wrap" aria-label="7幕分镜快速跳转">
+      <div class="filmstrip" id="filmstrip"></div>
+    </nav>
+  </div>
+
+  <script type="module">
+    const CHAPTERS = [
+      { id: 's01', start: 0.0,  seek: 0.0,  badge: '引子',   short: '00:00 星火启匣', title: '九秩山河 · 以纸为山河，以光为星火' },
+      { id: 's02', start: 6.4,  seek: 7.0,  badge: '壹·瑞金', short: '00:07 瑞金启程', title: '壹 · 瑞金启程（1934 · 于都河）' },
+      { id: 's03', start: 12.6, seek: 13.2, badge: '贰·遵义', short: '00:13 遵义转折', title: '贰 · 遵义转折（1935 · 遵义拱窗燃灯）' },
+      { id: 's04', start: 18.0, seek: 19.2, badge: '叁·泸定', short: '00:19 铁索飞渡', title: '叁 · 铁索飞渡（1935 · 大渡河十三索）' },
+      { id: 's05', start: 23.4, seek: 24.0, badge: '肆·雪山', short: '00:24 雪岭丹心', title: '肆 · 雪岭丹心（1935 · 翻越夹金山）' },
+      { id: 's06', start: 29.2, seek: 29.8, badge: '伍·会师', short: '00:29 三军会师', title: '伍 · 三军会师（五枚朱砂篆印齐落）' },
+      { id: 's07', start: 35.4, seek: 37.2, badge: '终章',   short: '00:37 灯箱明信片', title: '终章 · 胡桃木灯箱与 3D 烫金纪念明信片' },
+    ];
+
+    const video = document.getElementById('filmPlayer');
+    const actBadge = document.getElementById('actBadge');
+    const actTitle = document.getElementById('actTitle');
+    const timecode = document.getElementById('timecode');
+    const filmstrip = document.getElementById('filmstrip');
+    const replayBtn = document.getElementById('replayBtn');
+    const ccBtn = document.getElementById('ccBtn');
+    const liveStatus = document.getElementById('liveStatus');
+
+    const sceneBtns = [];
+    CHAPTERS.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'scene-btn';
+      btn.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+      btn.setAttribute('aria-label', `跳转至 ${ch.short}：${ch.title}`);
+      btn.innerHTML = `<img class="scene-thumb" src="./thumbs/${ch.id}.webp" alt="" width="82" height="46"><span class="scene-label">${ch.short}</span>`;
+      btn.addEventListener('click', () => {
+        updateChapterUI(idx, true);
+        seekTo(ch.seek);
+      });
+      filmstrip.appendChild(btn);
+      sceneBtns.push(btn);
+    });
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    let activeIdx = 0;
+    function getChapterIndex(t) {
+      let idx = 0;
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        if (t >= CHAPTERS[i].start - 0.05) idx = i;
+      }
+      return idx;
+    }
+
+    function updateChapterUI(idx, announce = false) {
+      activeIdx = idx;
+      const ch = CHAPTERS[idx];
+      actBadge.textContent = ch.badge;
+      actTitle.textContent = ch.title;
+      sceneBtns.forEach((b, i) => {
+        b.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
+      if (announce) {
+        liveStatus.textContent = `已跳转至 ${ch.title}`;
+      }
+    }
+
+    video.addEventListener('loadedmetadata', () => {
+      timecode.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration || 44.8)}`;
+    });
+
+    video.addEventListener('timeupdate', () => {
+      timecode.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration || 44.8)}`;
+      const idx = getChapterIndex(video.currentTime);
+      if (idx !== activeIdx) updateChapterUI(idx, false);
+    });
+
+    function seekTo(sec) {
+      const clearPosterOnceReady = () => {
+        if (video.hasAttribute('poster')) {
+          video.removeAttribute('poster');
+        }
+      };
+      if (sec > 0) {
+        video.addEventListener('seeked', clearPosterOnceReady, { once: true });
+        video.addEventListener('playing', clearPosterOnceReady, { once: true });
+      }
+      const applySeek = () => {
+        try {
+          video.currentTime = sec;
+        } catch {}
+        video.play().catch(() => {});
+      };
+      if (video.readyState >= 1) {
+        applySeek();
+      } else {
+        video.preload = 'auto';
+        video.addEventListener('loadedmetadata', applySeek, { once: true });
+        video.load();
+      }
+    }
+
+    replayBtn.addEventListener('click', () => {
+      updateChapterUI(0, true);
+      seekTo(0);
+    });
+
+    // Sync WebVTT captions toggle
+    function setCaptions(enabled) {
+      const track = video.textTracks && video.textTracks[0];
+      if (track) {
+        track.mode = enabled ? 'showing' : 'disabled';
+      }
+      ccBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    }
+    setCaptions(false);
+
+    ccBtn.addEventListener('click', () => {
+      const next = ccBtn.getAttribute('aria-pressed') !== 'true';
+      setCaptions(next);
+    });
+  </script>
+</body>
+</html>

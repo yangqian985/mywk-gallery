@@ -53,5 +53,35 @@
       "围绕吉林查干湖冬捕非遗渔猎文化打造的品牌视觉识别系统（B5 横版共 27 页）。主标志提取破冰跃鱼与冰下渔网的几何动势，搭配向右倾斜 14.0X × 2.6X 的「破冰见鱼」专用字标，并以「鱼弧叠影、冰网菱格、冰裂切面」构建克制现代的半抽象辅助图形体系。",
       "手册完整涵盖 A 基础识别系统（标志组合、制图网格、标准色 Japan Color 2001 Coated 印刷色值、安全空间与最小尺寸等 14 项规范）及 B 应用识别系统（工牌服装、可撕副券观捕门票、数字导视立牌、暖冬隔热手套、帆布托特包、珐琅钥匙扣与轨道交通海报等 10 项实景落地应用）。"
     ]
+  },
+  {
+    "id": "jiuzhi-film",
+    "number": "NO.04",
+    "title": "九秩山河",
+    "titleEn": "LIGHTBOX FILM",
+    "category": "动态影像",
+    "medium": "Three.js 多层纸雕灯箱叙事 · 1080P 30fps · D 宫五声原创声景",
+    "year": "2026",
+    "coverImage": "./exhibits/04-jiuzhi-film/cover_jiuzhi_film.jpg",
+    "fullImage": "./exhibits/04-jiuzhi-film/cover_jiuzhi_film.jpg",
+    "interactiveUrl": "./exhibits/04-jiuzhi-film/index.html",
+    "externalUrl": "https://jiuzhi-shanhe-h5.pages.dev/",
+    "externalLabel": "体验配套一镜到底互动长卷 H5",
+    "externalShortLabel": "配套互动 H5",
+    "externalBadgeLabel": "COMPANION H5",
+    "externalMetaLeft": "COMPANION INTERACTIVE H5 · 联动线上长卷",
+    "externalMetaRight": "LIVE WEB APP",
+    "downloadUrl": "./exhibits/04-jiuzhi-film/jiuzhi-shanhe-v3.mp4",
+    "downloadLabel": "下载 1080P 成片 MP4（23.1 MB）",
+    "downloadFilename": "九秩山河_纸雕长征卷_三维灯影概念宣传片_阳前.mp4",
+    "downloadMetaLeft": "MASTER VIDEO EDITION · 高清成片留存",
+    "downloadMetaRight": "1080P · 44.8S",
+    "fullscreenLabel": "全屏影院展映",
+    "stageInteractiveLabel": "LIVE · 7幕在线展映",
+    "platformBadge": "44.8S 概念短片",
+    "conceptText": [
+      "以中国传统多层立体纸雕灯箱为视觉母体，采用「一灯五境 · 纵深长卷」叙事结构（1920×1080 / 30fps / 44.8 秒），串联「星火启匣、瑞金夜渡、遵义燃灯、泸定十三索、夹金雪岭、会宁五印」六重纸雕光影色温阶梯。",
+      "全片配乐采用 75 BPM D 宫五声调式（古琴泛音、洞箫、二胡、琵琶轮指与殿堂混响），并在两处情绪转折点设置屏息留白。终章镜头一镜拉出胡桃木立体灯箱，落于书案实景中的 3D 烫金纪念明信片与线上互动长卷展签，形成从影像叙事到指尖交互的完整闭环。"
+    ]
   }
 ]
