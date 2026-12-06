@@ -456,7 +456,7 @@
       img.height = 1352;
       if (idx === 0) {
         img.setAttribute('fetchpriority', 'high');
-      } else {
+      } else if (idx > 2) {
         img.setAttribute('fetchpriority', 'low');
         img.setAttribute('loading', 'lazy');
       }
@@ -501,6 +501,13 @@
         // Still ensure header stays synced
       }
       activeMarkerIndex = idx;
+      for (const near of [idx, idx - 1, idx + 1]) {
+        const sImg = slides[near]?.querySelector('img');
+        if (sImg) {
+          sImg.loading = 'eager';
+          sImg.fetchPriority = near === idx ? 'high' : 'auto';
+        }
+      }
       const p = PAGES[idx];
       secBadge.textContent = p.sec;
       secBadge.classList.toggle('is-app', p.app);
