@@ -33,5 +33,25 @@
       "以东方传统多层立体纸雕灯箱为媒介原型，构建「枫桥初渡、青砖廊楼、险峡飞虹、雪岭古径、重檐霞光」五重山河画境。轻触画面任意处即可一镜到底穿梭纸雕景深，展开宣纸手札品读建筑风物并集齐五枚朱砂篆印。",
       "现已正式过审上线小米浏览器互动应用官方频道（国内直连免翻墙）。终章搭载 Three.js 实时渲染的 3D 暗金烫金立体贺卡（Pop-up Card）与陀螺仪视差交互，配合 WebAudio 合成的 D 宫五声殿堂雅韵声景，实现移动端与桌面展台双端 60fps 沉浸体验。"
     ]
+  },
+  {
+    "id": "pobing-vi",
+    "number": "NO.03",
+    "title": "破冰见鱼",
+    "titleEn": "CHAGAN LAKE VI",
+    "category": "品牌与 VI",
+    "medium": "B5 横版 27 页视觉识别手册 · 基础规范 14 项 + 应用系统 10 项",
+    "year": "2026",
+    "coverImage": "./exhibits/03-pobing/cover_pobing.jpg",
+    "fullImage": "./exhibits/03-pobing/cover_pobing.jpg",
+    "interactiveUrl": "./exhibits/03-pobing/index.html",
+    "downloadUrl": "./exhibits/03-pobing/破冰见鱼_查干湖冬捕VI手册.pdf",
+    "downloadLabel": "下载完整 VI 手册 PDF（4.3 MB）",
+    "stageInteractiveLabel": "LIVE · 27P 在线翻阅",
+    "platformBadge": "27P 完整手册",
+    "conceptText": [
+      "围绕吉林查干湖冬捕非遗渔猎文化打造的品牌视觉识别系统（B5 横版共 27 页）。主标志提取破冰跃鱼与冰下渔网的几何动势，搭配向右倾斜 14.0X × 2.6X 的「破冰见鱼」专用字标，并以「鱼弧叠影、冰网菱格、冰裂切面」构建克制现代的半抽象辅助图形体系。",
+      "手册完整涵盖 A 基础识别系统（标志组合、制图网格、标准色 Japan Color 2001 Coated 印刷色值、安全空间与最小尺寸等 14 项规范）及 B 应用识别系统（工牌服装、可撕副券观捕门票、数字导视立牌、暖冬隔热手套、帆布托特包、珐琅钥匙扣与轨道交通海报等 10 项实景落地应用）。"
+    ]
   }
 ]
