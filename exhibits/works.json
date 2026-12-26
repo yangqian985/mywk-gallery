@@ -26,12 +26,10 @@
     "coverImage": "./exhibits/02-shanhe/cover_shanhe.jpg",
     "fullImage": "./exhibits/02-shanhe/cover_shanhe.jpg",
     "interactiveUrl": "https://ai.search.miui.com/games/app-d49af01a8c044feda70631ba828383ad/656338f17e394434553aa2b67c18b6c1386ac213eee94b727d4ed14374f4a377/index.html",
-    "externalUrl": "https://ai.search.miui.com/games/app-d49af01a8c044feda70631ba828383ad/656338f17e394434553aa2b67c18b6c1386ac213eee94b727d4ed14374f4a377/index.html",
-    "externalLabel": "小米浏览器官方直达（国内免翻墙）",
-    "platformBadge": "小米官方已上线",
+    "platformBadge": "3D 纸雕长卷",
     "conceptText": [
       "以东方传统多层立体纸雕灯箱为媒介原型，构建「枫桥初渡、青砖廊楼、险峡飞虹、雪岭古径、重檐霞光」五重山河画境。轻触画面任意处即可一镜到底穿梭纸雕景深，展开宣纸手札品读建筑风物并集齐五枚朱砂篆印。",
-      "现已正式过审上线小米浏览器互动应用官方频道（国内直连免翻墙）。终章搭载 Three.js 实时渲染的 3D 暗金烫金立体贺卡（Pop-up Card）与陀螺仪视差交互，配合 WebAudio 合成的 D 宫五声殿堂雅韵声景，实现移动端与桌面展台双端 60fps 沉浸体验。"
+      "终章搭载 Three.js 实时渲染的 3D 暗金烫金立体贺卡（Pop-up Card）与陀螺仪视差交互，配合 WebAudio 合成的 D 宫五声殿堂雅韵声景，实现移动端与桌面展台双端 60fps 沉浸体验。"
     ]
   },
   {
@@ -82,6 +80,30 @@
     "conceptText": [
       "以中国传统多层立体纸雕灯箱为视觉母体，采用「一灯五境 · 纵深长卷」叙事结构（1920×1080 / 30fps / 44.8 秒），串联「星火启匣、瑞金夜渡、遵义燃灯、泸定十三索、夹金雪岭、会宁五印」六重纸雕光影色温阶梯。",
       "全片配乐采用 75 BPM D 宫五声调式（古琴泛音、洞箫、二胡、琵琶轮指与殿堂混响），并在两处情绪转折点设置屏息留白。终章镜头一镜拉出胡桃木立体灯箱，落于书案实景中的 3D 烫金纪念明信片与线上互动长卷展签，形成从影像叙事到指尖交互的完整闭环。"
+    ]
+  },
+  {
+    "id": "yanjiyou-vi",
+    "number": "NO.05",
+    "title": "肆季南河 · 言几又",
+    "titleEn": "YANJIYOU ARTMIX VI",
+    "category": "品牌与 VI",
+    "medium": "B5 横版 54 页完整视觉识别手册 · 品牌调研 20P + 基础规范 14 项 + 应用衍生 15 项",
+    "year": "2026",
+    "coverImage": "./exhibits/05-yanjiyou/cover_yanjiyou.jpg",
+    "fullImage": "./exhibits/05-yanjiyou/cover_yanjiyou.jpg",
+    "interactiveUrl": "./exhibits/05-yanjiyou/index.html",
+    "downloadUrl": "./exhibits/05-yanjiyou/肆季南河_言几又VI手册_54P全本.pdf",
+    "downloadLabel": "下载 54P 全本 VI 手册 PDF（5.2 MB）",
+    "downloadFilename": "肆季南河_言几又视觉识别系统手册_54P全本_阳前.pdf",
+    "downloadMetaLeft": "ARCHIVAL PDF EDITION · 完整 54P 画册留存",
+    "downloadMetaRight": "54 PAGES · B5",
+    "fullscreenLabel": "全屏沉浸翻阅",
+    "stageInteractiveLabel": "LIVE · 54P 在线翻阅",
+    "platformBadge": "54P 全本手册",
+    "conceptText": [
+      "围绕长春伊通河滨水文化空间「肆季南河 · 言几又」打造的完整品牌视觉识别系统（B5 横版共 54 页）。以「翻页书卷」笔意重构中文「言几又」字标，搭配「設」字折角藏书印与 artmix 英文标识，提取森林穹宇叠拱、藏书印连纹与南河翻页叠层构成三组在地辅助图形体系。",
+      "全本手册完整涵盖 01 品牌调研与视觉诊断（20P）、02 基础标志与视觉规范（14 项，含标准网格、墨稿反白稿、古籍墨褐/藏书朱褐/原木暖棕色彩体系与安全空间）及 03 品牌应用系统与衍生（15 项，含皮质书衣手账、黄铜镂空书签、声音磁带、邮票四联张、导视牌与滨河旗舰店立体浮雕门头）。"
     ]
   }
 ]

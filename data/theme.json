@@ -1,77 +1,78 @@
 {
   "colors": {
-    "background-app": "#f6f5f1",
-    "background-surface": "#ffffff",
-    "text-primary": "#121417",
-    "text-secondary": "#555c68",
-    "accent-primary": "#1644d8",
-    "accent-hover": "#0f35b3",
-    "border-subtle": "#d9d7cf",
-    "border-strong": "#949aa6",
-    "surface-overlay": "#ffffff"
+    "background-app": "#060218",
+    "background-surface": "#100926",
+    "text-primary": "#ffffff",
+    "text-secondary": "#b4abc9",
+    "accent-primary": "#a068ff",
+    "accent-hover": "#b88aff",
+    "border-subtle": "#271d45",
+    "border-strong": "#4c397a",
+    "surface-overlay": "#150c30"
   },
   "cssVariables": {
-    "--reading-width": "800px",
-    "--nav-height": "80px",
-    "--gallery-grid-gap": "2rem"
+    "--reading-width": "820px",
+    "--nav-height": "72px",
+    "--gallery-grid-gap": "2rem",
+    "--seal-accent": "#d9a1ff"
   },
   "typography": {
     "roles": {
       "display": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
-        "font-size": "5rem",
-        "font-weight": "800",
-        "line-height": "1.1",
+        "font-family": "\"Urbanist\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
+        "font-size": "4rem",
+        "font-weight": "700",
+        "line-height": "1.12",
         "letter-spacing": "-0.02em"
       },
       "h1": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-family": "\"Urbanist\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
         "font-size": "3rem",
         "font-weight": "700",
         "line-height": "1.2",
-        "letter-spacing": "-0.01em"
+        "letter-spacing": "-0.015em"
       },
       "h2": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-family": "\"Urbanist\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
         "font-size": "2rem",
-        "font-weight": "700",
+        "font-weight": "600",
         "line-height": "1.3",
-        "letter-spacing": "0"
+        "letter-spacing": "-0.01em"
       },
       "h3": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-family": "\"Urbanist\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
         "font-size": "1.5rem",
         "font-weight": "600",
         "line-height": "1.4",
         "letter-spacing": "0"
       },
       "body-lg": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
-        "font-size": "1.125rem",
+        "font-family": "\"Inter\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
+        "font-size": "1.0625rem",
         "font-weight": "400",
-        "line-height": "1.6",
+        "line-height": "1.78",
         "letter-spacing": "0"
       },
       "body": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-family": "\"Inter\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
         "font-size": "1rem",
         "font-weight": "400",
-        "line-height": "1.6",
+        "line-height": "1.7",
         "letter-spacing": "0"
       },
       "caption": {
-        "font-family": "\"Syne\", \"PingFang SC\", sans-serif",
+        "font-family": "\"Inter\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif",
         "font-size": "0.875rem",
         "font-weight": "400",
-        "line-height": "1.5",
+        "line-height": "1.55",
         "letter-spacing": "0"
       },
       "mono": {
-        "font-family": "\"Syne Mono\", monospace",
-        "font-size": "0.875rem",
-        "font-weight": "400",
+        "font-family": "\"Inter\", \"Syne Mono\", ui-monospace, monospace",
+        "font-size": "0.8125rem",
+        "font-weight": "500",
         "line-height": "1.5",
-        "letter-spacing": "0.05em"
+        "letter-spacing": "0.06em"
       }
     }
   },
@@ -125,28 +126,28 @@
   "typography-language": [
     {
       "role": "display",
-      "family": "Syne",
+      "family": "Urbanist",
       "coverage": "Latin",
-      "weights": [400, 600, 700, 800],
+      "weights": [500, 600, 700],
       "source_type": "google-fonts",
-      "source_url": "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap",
+      "source_url": "https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap",
       "fallback": "\"PingFang SC\", sans-serif"
     },
     {
-      "role": "mono",
-      "family": "Syne Mono",
+      "role": "body",
+      "family": "Inter",
       "coverage": "Latin",
-      "weights": [400],
+      "weights": [400, 500, 600, 700],
       "source_type": "google-fonts",
-      "source_url": "https://fonts.googleapis.com/css2?family=Syne+Mono:wght@400&display=swap",
-      "fallback": "monospace"
+      "source_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "fallback": "\"PingFang SC\", sans-serif"
     }
   ],
   "visual-signature": {
     "must-preserve": [
-      "全屏深色沉浸入口，极光灰黑背景",
-      "荧光酸绿交互强调与高亮局部字符",
-      "视差微倾斜跟随鼠标、磁吸吸附式页面切换"
+      "暖桃金向电光紫与深邃午夜靛黑渐变氛围",
+      "#A068FF 电光紫与 #D9A1FF 柔薰衣草紫流光交互强调",
+      "Urbanist + Inter 干净现代几何排版"
     ]
   }
 }
