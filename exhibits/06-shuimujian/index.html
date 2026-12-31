@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>水木间 · 长春水文化生态园艺术疗愈 VI 展板（3联高清在线展阅）</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --qingdai: #236567;
+      --pine: #6d8458;
+      --terracotta: #b8764b;
+      --paper-bg: #f3efe6;
+      --surface: #ffffff;
+      --ink: #1f2b2c;
+      --muted: #5a6a6b;
+      --border: #d7d2c6;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--qingdai);
+      outline-offset: 2px;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out, box-shadow 140ms ease-out;
+    }
+    button:active { transform: scale(0.97); }
+
+    .viewer-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      background: radial-gradient(circle at 50% 30%, #faf8f2 0%, #ebe6da 100%);
+    }
+
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(255, 254, 250, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .sec-badge {
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: var(--qingdai);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .sec-badge.is-collateral { background: var(--terracotta); }
+    .sec-badge.is-ui { background: var(--pine); }
+    .page-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .page-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 6px;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .jump-group {
+      display: inline-flex;
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .jump-btn {
+      padding: 4px 9px;
+      min-height: 26px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 1px;
+      white-space: nowrap;
+    }
+    .jump-btn:hover { color: var(--ink); }
+    .jump-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--qingdai);
+      box-shadow: 0 1px 3px rgba(31, 43, 44, 0.10);
+      font-weight: 700;
+    }
+
+    .tool-btn, .pdf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .tool-btn:hover, .pdf-link:hover {
+      border-color: var(--qingdai);
+      color: var(--qingdai);
+      box-shadow: 0 2px 6px rgba(35, 101, 103, 0.12);
+    }
+    .tool-btn[aria-pressed="true"] {
+      background: var(--qingdai);
+      border-color: var(--qingdai);
+      color: #fff;
+    }
+    .pdf-link {
+      background: rgba(35, 101, 103, 0.08);
+      border-color: rgba(35, 101, 103, 0.35);
+      color: var(--qingdai);
+    }
+
+    .carousel-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+    }
+    .carousel-controls {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+    .nav-arrow {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 2px;
+      background: rgba(255, 254, 250, 0.94);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(31, 43, 44, 0.10);
+    }
+    .nav-arrow:hover:not(:disabled) {
+      border-color: var(--qingdai);
+      color: var(--qingdai);
+      background: #fff;
+    }
+    .nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .carousel-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: 48px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .carousel-track.smooth-ready { scroll-behavior: smooth; }
+    }
+
+    .slide {
+      container-type: size;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 54px;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .slide { padding: 8px 12px; }
+      .nav-arrow { width: 32px; height: 32px; }
+    }
+
+    /* Portrait A4 exhibition board sheet (1680 x 2376) */
+    .page-sheet {
+      display: block;
+      width: min(100cqw, calc(100cqh * 1680 / 2376));
+      height: auto;
+      aspect-ratio: 1680 / 2376;
+      object-fit: contain;
+      border-radius: 2px;
+      background: #fff;
+      box-shadow: 0 16px 42px rgba(24, 42, 44, 0.16), 0 2px 6px rgba(24, 42, 44, 0.08);
+      border: 1px solid rgba(31, 43, 44, 0.08);
+      transition: transform 200ms ease-out;
+      cursor: zoom-in;
+    }
+    .viewer-shell.is-zoomed .carousel-track {
+      scroll-snap-type: none;
+      overflow-x: hidden;
+    }
+    .viewer-shell.is-zoomed .slide {
+      align-items: flex-start;
+      justify-content: center;
+      padding: 14px;
+      overflow: auto;
+    }
+    .viewer-shell.is-zoomed .page-sheet {
+      max-width: none;
+      max-height: none;
+      width: min(1320px, 185%);
+      cursor: zoom-out;
+    }
+
+    .filmstrip-wrap {
+      flex-shrink: 0;
+      background: rgba(255, 254, 250, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 7px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filmstrip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .thumb-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 2px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      opacity: 0.72;
+      text-align: left;
+    }
+    .thumb-btn:hover {
+      opacity: 0.96;
+      border-color: var(--qingdai);
+    }
+    .thumb-btn[aria-current="true"] {
+      opacity: 1;
+      border-color: var(--qingdai);
+      background: rgba(35, 101, 103, 0.08);
+      box-shadow: 0 2px 8px rgba(35, 101, 103, 0.16);
+    }
+    .thumb-img {
+      width: 34px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 1px;
+      border: 1px solid rgba(31, 43, 44, 0.12);
+      background: #fff;
+      display: block;
+    }
+    .thumb-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .thumb-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--qingdai);
+      line-height: 1.1;
+    }
+    .thumb-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .zoom-hint {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 780px) {
+      .zoom-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="viewer-shell" id="viewerShell" aria-roledescription="carousel" aria-label="水木间 长春水文化生态园艺术疗愈品牌视觉识别系统 3联展板在线展阅">
+    <header class="top-bar">
+      <div class="brand-meta">
+        <span class="sec-badge" id="secBadge">A · 基础系统</span>
+        <span class="page-title" id="pageTitle">展板 01 · 标志推演、制图网格、色彩与辅助图形</span>
+        <span class="page-count" id="pageCount">01 / 03</span>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="jump-group" role="group" aria-label="三联展板快速切换">
+          <button type="button" class="jump-btn" data-jump="0" aria-pressed="true">01 基础规范</button>
+          <button type="button" class="jump-btn" data-jump="1" aria-pressed="false">02 实体物料</button>
+          <button type="button" class="jump-btn" data-jump="2" aria-pressed="false">03 数字 UI</button>
+        </div>
+
+        <button type="button" class="tool-btn" id="zoomBtn" aria-pressed="false" aria-label="切换 185% 放大细看展板细节">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          <span id="zoomLabel">细看细节</span>
+        </button>
+
+        <a class="pdf-link" href="./水木间_长春水文化生态园_艺术疗愈VI展板.pdf" download="水木间_长春水文化生态园_艺术疗愈VI展板_阳前.pdf">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>下载 PDF (1.0M)</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="carousel-stage">
+      <div class="carousel-controls">
+        <button type="button" class="nav-arrow" id="prevBtn" aria-label="上一张展板">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="nav-arrow" id="nextBtn" aria-label="下一张展板">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="carousel-track" id="track" tabindex="0" role="group" aria-label="水木间三联展板列表"></div>
+    </div>
+
+    <p class="visually-hidden" id="liveStatus" role="status" aria-live="polite"></p>
+
+    <nav class="filmstrip-wrap" aria-label="三联展板快速切换缩略图">
+      <div class="filmstrip" id="filmstrip"></div>
+      <span class="zoom-hint">点击展板即可放大 185% 细看网格与 UI 细节</span>
+    </nav>
+  </section>
+
+  <script type="module">
+    const BOARDS = [
+      {
+        code: 'BOARD 01',
+        short: 'A 基础识别系统',
+        sec: 'A · 基础系统',
+        kind: 'base',
+        title: '展板 01 · 标志推演、制图网格、色彩与辅助图形',
+      },
+      {
+        code: 'BOARD 02',
+        short: 'B 实体物料延展',
+        sec: 'B · 实体物料',
+        kind: 'collateral',
+        title: '展板 02 · 办公导览、游园票务、道旗与生活文创（9项）',
+      },
+      {
+        code: 'BOARD 03',
+        short: 'B 数字 UI 应用',
+        sec: 'B · 数字 UI',
+        kind: 'ui',
+        title: '展板 03 · 平板/手表/App 多端界面与听水入林 H5（8项）',
+      },
+    ];
+
+    const TOTAL = BOARDS.length;
+    const shell = document.getElementById('viewerShell');
+    const track = document.getElementById('track');
+    const filmstrip = document.getElementById('filmstrip');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const secBadge = document.getElementById('secBadge');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageCount = document.getElementById('pageCount');
+    const liveStatus = document.getElementById('liveStatus');
+    const zoomBtn = document.getElementById('zoomBtn');
+    const zoomLabel = document.getElementById('zoomLabel');
+    const jumpBtns = Array.from(document.querySelectorAll('.jump-btn'));
+
+    const slides = [];
+    const thumbs = [];
+
+    BOARDS.forEach((b, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `第 ${idx + 1} 张，共 ${TOTAL} 张：${b.title}`);
+
+      const img = document.createElement('img');
+      img.className = 'page-sheet';
+      img.src = `./pages/b${num}.webp`;
+      img.alt = `${b.title}`;
+      img.width = 1680;
+      img.height = 2376;
+      if (idx === 0) img.setAttribute('fetchpriority', 'high');
+      img.addEventListener('click', () => toggleZoom());
+      slide.appendChild(img);
+      track.appendChild(slide);
+      slides.push(slide);
+
+      const tb = document.createElement('button');
+      tb.type = 'button';
+      tb.className = 'thumb-btn';
+      tb.setAttribute('aria-label', `切换至${b.title}`);
+      tb.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+      tb.innerHTML = `<img class="thumb-img" src="./thumbs/t${num}.webp" alt="" width="34" height="48"><span class="thumb-meta"><span class="thumb-code">${b.code}</span><span class="thumb-name">${b.short}</span></span>`;
+      tb.addEventListener('click', () => goToSlide(idx));
+      filmstrip.appendChild(tb);
+      thumbs.push(tb);
+    });
+
+    let settledIndex = 0;
+    let activeMarkerIndex = 0;
+    let pendingTarget = null;
+    let isZoomed = false;
+    let rafId = 0;
+
+    function getNearestIndex() {
+      const sl = track.scrollLeft;
+      let best = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < slides.length; i++) {
+        const d = Math.abs(slides[i].offsetLeft - sl);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    function updateHeaderAndMarkers(idx) {
+      activeMarkerIndex = idx;
+      const b = BOARDS[idx];
+      secBadge.textContent = b.sec;
+      secBadge.classList.toggle('is-collateral', b.kind === 'collateral');
+      secBadge.classList.toggle('is-ui', b.kind === 'ui');
+      pageTitle.textContent = b.title;
+      pageCount.textContent = `0${idx + 1} / 0${TOTAL}`;
+
+      thumbs.forEach((btn, i) => {
+        btn.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
+      jumpBtns.forEach((jb) => {
+        jb.setAttribute('aria-pressed', Number(jb.dataset.jump) === idx ? 'true' : 'false');
+      });
+    }
+
+    function syncButtons(idx) {
+      const atStart = idx <= 0;
+      const atEnd = idx >= TOTAL - 1;
+      if (atStart && document.activeElement === prevBtn) nextBtn.focus();
+      if (atEnd && document.activeElement === nextBtn) prevBtn.focus();
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
+    }
+
+    function onSettle(announce = true) {
+      const idx = getNearestIndex();
+      pendingTarget = null;
+      updateHeaderAndMarkers(idx);
+      syncButtons(idx);
+      if (announce && idx !== settledIndex) {
+        settledIndex = idx;
+        liveStatus.textContent = `第 ${idx + 1} 张展板，共 ${TOTAL} 张：${BOARDS[idx].title}`;
+      }
+    }
+
+    function setZoom(next) {
+      isZoomed = next;
+      shell.classList.toggle('is-zoomed', isZoomed);
+      zoomBtn.setAttribute('aria-pressed', isZoomed ? 'true' : 'false');
+      zoomLabel.textContent = isZoomed ? '退出放大' : '细看细节';
+      if (!isZoomed && slides[activeMarkerIndex]) {
+        track.scrollTo({ left: slides[activeMarkerIndex].offsetLeft, behavior: 'instant' });
+      } else if (isZoomed && slides[activeMarkerIndex]) {
+        slides[activeMarkerIndex].scrollTop = 0;
+      }
+    }
+
+    function toggleZoom() { setZoom(!isZoomed); }
+
+    function goToSlide(targetIdx) {
+      const cur = getNearestIndex();
+      const clamped = Math.max(0, Math.min(TOTAL - 1, targetIdx));
+      if (isZoomed) setZoom(false);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const instantJump = reduced || Math.abs(clamped - cur) > 1;
+      pendingTarget = instantJump ? null : clamped;
+      updateHeaderAndMarkers(clamped);
+      syncButtons(clamped);
+      track.scrollTo({
+        left: slides[clamped] ? slides[clamped].offsetLeft : clamped * track.clientWidth,
+        behavior: instantJump ? 'instant' : 'smooth',
+      });
+      if (instantJump) onSettle(true);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+      goToSlide(base - 1);
+    });
+    nextBtn.addEventListener('click', () => {
+      const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+      goToSlide(base + 1);
+    });
+    jumpBtns.forEach((jb) => jb.addEventListener('click', () => goToSlide(Number(jb.dataset.jump))));
+    zoomBtn.addEventListener('click', toggleZoom);
+
+    track.addEventListener('scroll', () => {
+      if (pendingTarget !== null || isZoomed) return;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const idx = getNearestIndex();
+        if (idx !== activeMarkerIndex) updateHeaderAndMarkers(idx);
+      });
+    }, { passive: true });
+
+    if ('onscrollend' in window) {
+      track.addEventListener('scrollend', () => onSettle(true));
+    } else {
+      let timer = 0;
+      track.addEventListener('scroll', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => onSettle(true), 140);
+      }, { passive: true });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide((pendingTarget !== null ? pendingTarget : getNearestIndex()) - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide((pendingTarget !== null ? pendingTarget : getNearestIndex()) + 1);
+      } else if (e.key === 'Escape' && isZoomed) {
+        setZoom(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!isZoomed && slides[activeMarkerIndex]) {
+        track.scrollTo({ left: slides[activeMarkerIndex].offsetLeft, behavior: 'instant' });
+      }
+    });
+
+    syncButtons(0);
+    updateHeaderAndMarkers(0);
+    requestAnimationFrame(() => track.classList.add('smooth-ready'));
+  </script>
+</body>
+</html>

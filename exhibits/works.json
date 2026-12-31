@@ -105,5 +105,29 @@
       "围绕长春伊通河滨水文化空间「肆季南河 · 言几又」打造的完整品牌视觉识别系统（B5 横版共 54 页）。以「翻页书卷」笔意重构中文「言几又」字标，搭配「設」字折角藏书印与 artmix 英文标识，提取森林穹宇叠拱、藏书印连纹与南河翻页叠层构成三组在地辅助图形体系。",
       "全本手册完整涵盖 01 品牌调研与视觉诊断（20P）、02 基础标志与视觉规范（14 项，含标准网格、墨稿反白稿、古籍墨褐/藏书朱褐/原木暖棕色彩体系与安全空间）及 03 品牌应用系统与衍生（15 项，含皮质书衣手账、黄铜镂空书签、声音磁带、邮票四联张、导视牌与滨河旗舰店立体浮雕门头）。"
     ]
+  },
+  {
+    "id": "shuimujian-vi",
+    "number": "NO.06",
+    "title": "水木间 · 长春水文化生态园",
+    "titleEn": "SHUIMUJIAN ART HEALING VI",
+    "category": "品牌与 VI",
+    "medium": "3 联完整视觉识别展板 · A 基础规范 8 项 + B 实体物料 9 项 + B 跨端数字 UI 8 项",
+    "year": "2026",
+    "coverImage": "./exhibits/06-shuimujian/cover_shuimujian.jpg",
+    "fullImage": "./exhibits/06-shuimujian/cover_shuimujian.jpg",
+    "interactiveUrl": "./exhibits/06-shuimujian/index.html",
+    "downloadUrl": "./exhibits/06-shuimujian/水木间_长春水文化生态园_艺术疗愈VI展板.pdf",
+    "downloadLabel": "下载 3 联高清展板 PDF（1.0 MB）",
+    "downloadFilename": "水木间_长春水文化生态园_艺术疗愈VI展板_阳前.pdf",
+    "downloadMetaLeft": "ARCHIVAL PDF · 3 联高清展板",
+    "downloadMetaRight": "3 BOARDS · A4",
+    "fullscreenLabel": "全屏高清展阅",
+    "stageInteractiveLabel": "LIVE · 3联高清展板",
+    "platformBadge": "VI + 跨端 UI",
+    "conceptText": [
+      "以长春南岭 1932 净水厂旧址（长春水文化生态园）为文化起点打造的艺术疗愈品牌视觉识别系统。主标志将水波楼起伏立面藏入水滴轮廓，枝叶从楼前舒展，搭配「深青黛、清雅松绿、暖陶杏棕」自然疗愈色系与四套辅助图形（标志解构、波浪光影、水木连续纹、水岸静境），重塑工业遗存下的艺疗静谧感。",
+      "三联展板完整呈现从基础规范到实景与数字落地的全链路交付：包含标准制图网格（10a×18a）与明度规范，手工再生纸名片、可留存书签式入园券、亚麻道旗、粗陶茶杯与香薰礼盒等 9 项实体文创，以及平板预约导览、智能手表伴游、四屏 App 疗愈闭环与《听水入林》H5 开屏等 8 项跨端数字 UI 应用。"
+    ]
   }
 ]
